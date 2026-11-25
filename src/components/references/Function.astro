@@ -1,4 +1,5 @@
 ---
+import AnchorHeading from '@astrojs/starlight/components/AnchorHeading.astro';
 import data from '@/data/yabe.reference.json';
 let f;
 if (Astro.props.fn) {
@@ -8,7 +9,7 @@ if (Astro.props.fn) {
 }
 ---
 <section>
-  <h3>{f.path}()</h3>
+  <AnchorHeading level="3" id={f.name}>{f.path}()</AnchorHeading>
   <p><strong>{f.description}</strong></p>
   {
     f.parameters.length > 0 && <>
