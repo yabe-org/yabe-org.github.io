@@ -1,0 +1,8 @@
+---
+import data from '@/data/yabe.reference.json';
+import Fn from './Function.astro'
+const { path } = Astro.props;
+---
+
+{data.namespaces[path].functions.map(f => <Fn fn={f} />)}
+

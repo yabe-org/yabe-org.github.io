@@ -1,0 +1,14 @@
+---
+title: Dispatchers
+description: Functions that perform some action
+---
+import Namespace from '@/components/references/Namespace.astro'
+
+A **Dispatcher** is a function that performs some actions. Functions under `yabe.dispatchers` generate a Dispatcher function and return its ID (_DispatcherID_). For example, `yabe.dispatchers.set_workspace(2)` returns a DispatcherID that switches to workspace 2.
+
+You can use a DispatcherID to register a [Keybind](/documentation/keybinds). To fire a Dispatcher immediately (e.g., in [Event](/documentation/events) handlers), use `yabe.dispatch(DispatcherID)`.
+
+## List of Dispatcher generater
+
+<Namespace path="yabe.dispatchers" />
+

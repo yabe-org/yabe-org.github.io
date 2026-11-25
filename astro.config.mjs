@@ -11,11 +11,18 @@ export default defineConfig({
 			sidebar: [
 				{
 					label: 'Getting Started',
-					items: [{ autogenerate: { directory: 'getting-started' } }],
+					items: [
+            'getting-started/installation',
+          ],
 				},
 				{
 					label: 'Documentation',
-					items: [{ autogenerate: { directory: 'documentation' } }],
+					items: [
+            'documentation/how-to-configure',
+            'documentation/dispatchers',
+            'documentation/keybinds',
+            'documentation/events',
+          ],
 				},
 			],
 		}),

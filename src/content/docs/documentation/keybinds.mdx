@@ -1,0 +1,20 @@
+---
+title: Keybinds
+description: Trigger an action by pressing keys
+---
+import Fn from '@/components/references/Function.astro'
+
+If you want to trigger an action by pressing keys, use `yabe.keybind`. For example, if you want to launch Chromium by pressing Ctrl+Alt+B, write like this:
+
+```lua
+yabe.keybind({ "Ctrl", "Alt", "B" }, yabe.dispatchers.exec("chromium"))
+````
+
+The first argument (`{ "Ctrl", "Alt", "B" }`) is a table of keys. When all keys in it are pressed, the [Dispatcher](/documentation/dispatchers), specified by the second argument (as a DispatcherID), is fired.
+
+Keys are expressed as key names in libxkbcommon. See [xkbcommon-keysyms.h](https://github.com/xkbcommon/libxkbcommon/blob/master/include/xkbcommon/xkbcommon-keysyms.h) to check the full list of keysyms; remove `XKB_KEY_` prefix from keysym to get key name.
+
+## Reference
+
+<Fn function_path="yabe.keybind" />
+

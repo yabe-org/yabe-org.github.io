@@ -1,0 +1,687 @@
+{
+  "namespaces": {
+    "yabe": {
+      "path": "yabe",
+      "functions": [
+        {
+          "name": "config",
+          "path": "yabe.config",
+          "signature": "yabe.config(config: YabeConfig): nil",
+          "description": "Set the configuration",
+          "parameters": [
+            {
+              "name": "config",
+              "type": {
+                "kind": "table",
+                "label": "YabeConfig",
+                "table": "YabeConfig"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "nil",
+            "label": "nil"
+          }
+        },
+        {
+          "name": "dispatch",
+          "path": "yabe.dispatch",
+          "signature": "yabe.dispatch(dispatcher: YabeDispatcherID): nil",
+          "description": "Execute the dispatcher immediately",
+          "parameters": [
+            {
+              "name": "dispatcher",
+              "type": {
+                "kind": "dispatcher",
+                "label": "YabeDispatcherID"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "nil",
+            "label": "nil"
+          }
+        },
+        {
+          "name": "keybind",
+          "path": "yabe.keybind",
+          "signature": "yabe.keybind(keys: string[], dispatcher: YabeDispatcherID): nil",
+          "description": "Register a keybind",
+          "parameters": [
+            {
+              "name": "keys",
+              "type": {
+                "kind": "array",
+                "label": "string[]",
+                "element": {
+                  "kind": "string",
+                  "label": "string"
+                }
+              }
+            },
+            {
+              "name": "dispatcher",
+              "type": {
+                "kind": "dispatcher",
+                "label": "YabeDispatcherID"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "nil",
+            "label": "nil"
+          }
+        }
+      ],
+      "namespaces": [
+        "yabe.dispatchers",
+        "yabe.on"
+      ],
+      "constants": []
+    },
+    "yabe.dispatchers": {
+      "path": "yabe.dispatchers",
+      "functions": [
+        {
+          "name": "set_workspace",
+          "path": "yabe.dispatchers.set_workspace",
+          "signature": "yabe.dispatchers.set_workspace(index: integer): YabeDispatcherID",
+          "description": "Set the current workspace by absolute index",
+          "parameters": [
+            {
+              "name": "index",
+              "type": {
+                "kind": "integer",
+                "label": "integer"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "dispatcher",
+            "label": "YabeDispatcherID"
+          }
+        },
+        {
+          "name": "add_workspace_index",
+          "path": "yabe.dispatchers.add_workspace_index",
+          "signature": "yabe.dispatchers.add_workspace_index(delta: integer): YabeDispatcherID",
+          "description": "Add to the current workspace index (can be negative)",
+          "parameters": [
+            {
+              "name": "delta",
+              "type": {
+                "kind": "integer",
+                "label": "integer"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "dispatcher",
+            "label": "YabeDispatcherID"
+          }
+        },
+        {
+          "name": "reset_ray",
+          "path": "yabe.dispatchers.reset_ray",
+          "signature": "yabe.dispatchers.reset_ray(): YabeDispatcherID",
+          "description": "Point the ray horizontally in the current head direction",
+          "parameters": [],
+          "returns": {
+            "kind": "dispatcher",
+            "label": "YabeDispatcherID"
+          }
+        },
+        {
+          "name": "recenter",
+          "path": "yabe.dispatchers.recenter",
+          "signature": "yabe.dispatchers.recenter(): YabeDispatcherID",
+          "description": "Make the current head direction the front",
+          "parameters": [],
+          "returns": {
+            "kind": "dispatcher",
+            "label": "YabeDispatcherID"
+          }
+        },
+        {
+          "name": "exec",
+          "path": "yabe.dispatchers.exec",
+          "signature": "yabe.dispatchers.exec(command: string): YabeDispatcherID",
+          "description": "Execute a shell command via `sh -c`",
+          "parameters": [
+            {
+              "name": "command",
+              "type": {
+                "kind": "string",
+                "label": "string"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "dispatcher",
+            "label": "YabeDispatcherID"
+          }
+        }
+      ],
+      "namespaces": [],
+      "constants": []
+    },
+    "yabe.on": {
+      "path": "yabe.on",
+      "functions": [
+        {
+          "name": "startup",
+          "path": "yabe.on.startup",
+          "signature": "yabe.on.startup(callback: fun()): nil",
+          "description": "Register a callback called every time the compositor starts",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": {
+                "kind": "function",
+                "label": "fun()",
+                "parameters": []
+              }
+            }
+          ],
+          "returns": {
+            "kind": "nil",
+            "label": "nil"
+          }
+        },
+        {
+          "name": "config_reloaded",
+          "path": "yabe.on.config_reloaded",
+          "signature": "yabe.on.config_reloaded(callback: fun()): nil",
+          "description": "Register a callback called when the config is reloaded while the compositor is running",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": {
+                "kind": "function",
+                "label": "fun()",
+                "parameters": []
+              }
+            }
+          ],
+          "returns": {
+            "kind": "nil",
+            "label": "nil"
+          }
+        },
+        {
+          "name": "workspace_changed",
+          "path": "yabe.on.workspace_changed",
+          "signature": "yabe.on.workspace_changed(callback: fun(previous: integer, current: integer)): nil",
+          "description": "Register a callback called when the current workspace is changed",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": {
+                "kind": "function",
+                "label": "fun(previous: integer, current: integer)",
+                "parameters": [
+                  {
+                    "name": "previous",
+                    "type": {
+                      "kind": "integer",
+                      "label": "integer"
+                    }
+                  },
+                  {
+                    "name": "current",
+                    "type": {
+                      "kind": "integer",
+                      "label": "integer"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "returns": {
+            "kind": "nil",
+            "label": "nil"
+          }
+        },
+        {
+          "name": "recentered",
+          "path": "yabe.on.recentered",
+          "signature": "yabe.on.recentered(callback: fun()): nil",
+          "description": "Register a callback called when the front direction is reset",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": {
+                "kind": "function",
+                "label": "fun()",
+                "parameters": []
+              }
+            }
+          ],
+          "returns": {
+            "kind": "nil",
+            "label": "nil"
+          }
+        }
+      ],
+      "namespaces": [],
+      "constants": []
+    }
+  },
+  "tables": {
+    "YabeConfig": {
+      "name": "YabeConfig",
+      "keyPath": "",
+      "fields": [
+        {
+          "name": "input",
+          "keyPath": "input",
+          "type": {
+            "kind": "table",
+            "label": "YabeConfigInput",
+            "table": "YabeConfigInput"
+          },
+          "description": ""
+        },
+        {
+          "name": "surface_grouping",
+          "keyPath": "surface_grouping",
+          "type": {
+            "kind": "table",
+            "label": "YabeConfigSurfaceGrouping",
+            "table": "YabeConfigSurfaceGrouping"
+          },
+          "description": ""
+        },
+        {
+          "name": "window",
+          "keyPath": "window",
+          "type": {
+            "kind": "table",
+            "label": "YabeConfigWindow",
+            "table": "YabeConfigWindow"
+          },
+          "description": ""
+        },
+        {
+          "name": "decoration",
+          "keyPath": "decoration",
+          "type": {
+            "kind": "table",
+            "label": "YabeConfigDecoration",
+            "table": "YabeConfigDecoration"
+          },
+          "description": ""
+        },
+        {
+          "name": "fixed_layer",
+          "keyPath": "fixed_layer",
+          "type": {
+            "kind": "table",
+            "label": "YabeConfigFixedLayer",
+            "table": "YabeConfigFixedLayer"
+          },
+          "description": ""
+        },
+        {
+          "name": "auto_reload_config",
+          "keyPath": "auto_reload_config",
+          "type": {
+            "kind": "boolean",
+            "label": "boolean"
+          },
+          "description": "Automatically reload config file if it is changed",
+          "default": true
+        },
+        {
+          "name": "pixels_per_meter",
+          "keyPath": "pixels_per_meter",
+          "type": {
+            "kind": "number",
+            "label": "number"
+          },
+          "description": "Number of pixels per meter in the world",
+          "default": 2500
+        }
+      ]
+    },
+    "YabeConfigInput": {
+      "name": "YabeConfigInput",
+      "keyPath": "input",
+      "fields": [
+        {
+          "name": "pointer",
+          "keyPath": "input.pointer",
+          "type": {
+            "kind": "table",
+            "label": "YabeConfigInputPointer",
+            "table": "YabeConfigInputPointer"
+          },
+          "description": ""
+        },
+        {
+          "name": "keyboard",
+          "keyPath": "input.keyboard",
+          "type": {
+            "kind": "table",
+            "label": "YabeConfigInputKeyboard",
+            "table": "YabeConfigInputKeyboard"
+          },
+          "description": ""
+        }
+      ]
+    },
+    "YabeConfigInputPointer": {
+      "name": "YabeConfigInputPointer",
+      "keyPath": "input.pointer",
+      "fields": [
+        {
+          "name": "movement_multiplier",
+          "keyPath": "input.pointer.movement_multiplier",
+          "type": {
+            "kind": "number",
+            "label": "number"
+          },
+          "description": "This value will be multiplied to the amount of pointer movement",
+          "default": 1
+        },
+        {
+          "name": "scroll_multiplier",
+          "keyPath": "input.pointer.scroll_multiplier",
+          "type": {
+            "kind": "number",
+            "label": "number"
+          },
+          "description": "This value will be multiplied to the amount of pointer scroll",
+          "default": 1
+        }
+      ]
+    },
+    "YabeConfigInputKeyboard": {
+      "name": "YabeConfigInputKeyboard",
+      "keyPath": "input.keyboard",
+      "fields": [
+        {
+          "name": "rules",
+          "keyPath": "input.keyboard.rules",
+          "type": {
+            "kind": "string",
+            "label": "string"
+          },
+          "description": "keyboard rules (XKB)",
+          "default": ""
+        },
+        {
+          "name": "model",
+          "keyPath": "input.keyboard.model",
+          "type": {
+            "kind": "string",
+            "label": "string"
+          },
+          "description": "keyboard model (XKB)",
+          "default": ""
+        },
+        {
+          "name": "layout",
+          "keyPath": "input.keyboard.layout",
+          "type": {
+            "kind": "string",
+            "label": "string"
+          },
+          "description": "keyboard layout (XKB)",
+          "default": "us"
+        },
+        {
+          "name": "variant",
+          "keyPath": "input.keyboard.variant",
+          "type": {
+            "kind": "string",
+            "label": "string"
+          },
+          "description": "keyboard variant (XKB)",
+          "default": ""
+        },
+        {
+          "name": "options",
+          "keyPath": "input.keyboard.options",
+          "type": {
+            "kind": "string",
+            "label": "string"
+          },
+          "description": "keyboard options (XKB)",
+          "default": ""
+        }
+      ]
+    },
+    "YabeConfigSurfaceGrouping": {
+      "name": "YabeConfigSurfaceGrouping",
+      "keyPath": "surface_grouping",
+      "fields": [
+        {
+          "name": "enabled",
+          "keyPath": "surface_grouping.enabled",
+          "type": {
+            "kind": "boolean",
+            "label": "boolean"
+          },
+          "description": "Enable surface grouping feature",
+          "default": false
+        },
+        {
+          "name": "fadeout_duration_ms",
+          "keyPath": "surface_grouping.fadeout_duration_ms",
+          "type": {
+            "kind": "integer",
+            "label": "integer"
+          },
+          "description": "Duration in milliseconds for the lasso to fade out after selection",
+          "default": 300
+        },
+        {
+          "name": "line_width",
+          "keyPath": "surface_grouping.line_width",
+          "type": {
+            "kind": "number",
+            "label": "number"
+          },
+          "description": "line width of the lasso while selecting",
+          "default": 3
+        },
+        {
+          "name": "line_distance",
+          "keyPath": "surface_grouping.line_distance",
+          "type": {
+            "kind": "number",
+            "label": "number"
+          },
+          "description": "how far the lasso is from the camera",
+          "default": 0.9
+        },
+        {
+          "name": "window_spacing",
+          "keyPath": "surface_grouping.window_spacing",
+          "type": {
+            "kind": "number",
+            "label": "number"
+          },
+          "description": "space between windows in a group",
+          "default": 0.008
+        },
+        {
+          "name": "padding",
+          "keyPath": "surface_grouping.padding",
+          "type": {
+            "kind": "number",
+            "label": "number"
+          },
+          "description": "padding around the group",
+          "default": 0.01
+        },
+        {
+          "name": "detach_threshold",
+          "keyPath": "surface_grouping.detach_threshold",
+          "type": {
+            "kind": "number",
+            "label": "number"
+          },
+          "description": "the amount of triggering children detach",
+          "default": 0.65
+        }
+      ]
+    },
+    "YabeConfigWindow": {
+      "name": "YabeConfigWindow",
+      "keyPath": "window",
+      "fields": [
+        {
+          "name": "resize_handle_thickness",
+          "keyPath": "window.resize_handle_thickness",
+          "type": {
+            "kind": "integer",
+            "label": "integer"
+          },
+          "description": "line width of the resize handle (px)",
+          "default": 5
+        },
+        {
+          "name": "resize_handle_threshold",
+          "keyPath": "window.resize_handle_threshold",
+          "type": {
+            "kind": "integer",
+            "label": "integer"
+          },
+          "description": "length to activate the resize handle (px). set zero to disable",
+          "default": 50
+        }
+      ]
+    },
+    "YabeConfigDecoration": {
+      "name": "YabeConfigDecoration",
+      "keyPath": "decoration",
+      "fields": [
+        {
+          "name": "height",
+          "keyPath": "decoration.height",
+          "type": {
+            "kind": "integer",
+            "label": "integer"
+          },
+          "description": "height of the decoration bar (px)",
+          "default": 50
+        },
+        {
+          "name": "offset",
+          "keyPath": "decoration.offset",
+          "type": {
+            "kind": "integer",
+            "label": "integer"
+          },
+          "description": "space between contents (ex: window) and the decoration (px)",
+          "default": 45
+        }
+      ]
+    },
+    "YabeConfigFixedLayer": {
+      "name": "YabeConfigFixedLayer",
+      "keyPath": "fixed_layer",
+      "fields": [
+        {
+          "name": "margin",
+          "keyPath": "fixed_layer.margin",
+          "type": {
+            "kind": "table",
+            "label": "YabeConfigFixedLayerMargin",
+            "table": "YabeConfigFixedLayerMargin"
+          },
+          "description": ""
+        },
+        {
+          "name": "follow_speed",
+          "keyPath": "fixed_layer.follow_speed",
+          "type": {
+            "kind": "number",
+            "label": "number"
+          },
+          "description": "how fast the head-fixed layer follows the user's head direction",
+          "default": 7.5
+        }
+      ]
+    },
+    "YabeConfigFixedLayerMargin": {
+      "name": "YabeConfigFixedLayerMargin",
+      "keyPath": "fixed_layer.margin",
+      "fields": [
+        {
+          "name": "top",
+          "keyPath": "fixed_layer.margin.top",
+          "type": {
+            "kind": "integer",
+            "label": "integer"
+          },
+          "description": "top margin",
+          "default": 0
+        },
+        {
+          "name": "bottom",
+          "keyPath": "fixed_layer.margin.bottom",
+          "type": {
+            "kind": "integer",
+            "label": "integer"
+          },
+          "description": "bottom margin",
+          "default": 0
+        },
+        {
+          "name": "left",
+          "keyPath": "fixed_layer.margin.left",
+          "type": {
+            "kind": "integer",
+            "label": "integer"
+          },
+          "description": "left margin",
+          "default": 0
+        },
+        {
+          "name": "right",
+          "keyPath": "fixed_layer.margin.right",
+          "type": {
+            "kind": "integer",
+            "label": "integer"
+          },
+          "description": "right margin",
+          "default": 0
+        },
+        {
+          "name": "x",
+          "keyPath": "fixed_layer.margin.x",
+          "type": {
+            "kind": "integer",
+            "label": "integer"
+          },
+          "description": "left and right margin",
+          "default": 0
+        },
+        {
+          "name": "y",
+          "keyPath": "fixed_layer.margin.y",
+          "type": {
+            "kind": "integer",
+            "label": "integer"
+          },
+          "description": "top and bottom margin",
+          "default": 0
+        },
+        {
+          "name": "rest",
+          "keyPath": "fixed_layer.margin.rest",
+          "type": {
+            "kind": "integer",
+            "label": "integer"
+          },
+          "description": "margin that is not specified",
+          "default": 0
+        }
+      ]
+    }
+  }
+}

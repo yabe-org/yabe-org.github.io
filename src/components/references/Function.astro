@@ -1,0 +1,24 @@
+---
+import data from '@/data/yabe.reference.json';
+let f;
+if (Astro.props.fn) {
+  f = Astro.props.fn;
+} else if (Astro.props.function_path) {
+  f = data.namespaces.yabe.functions.filter(e => e.path === Astro.props.function_path)[0];
+}
+---
+<section>
+  <h3>{f.path}()</h3>
+  <p><strong>{f.description}</strong></p>
+  {
+    f.parameters.length > 0 && <>
+    <span><em>parameters:</em></span>
+      <ol>
+      {
+        f.parameters.map(e => <li><strong>{e.name}</strong>: {e.type.label}</li>)
+      }
+      </ol>
+    </>
+  }
+</section>
+

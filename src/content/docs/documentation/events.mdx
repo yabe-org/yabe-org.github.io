@@ -1,0 +1,20 @@
+---
+title: Events
+description: Register a function that is called when specific events occur
+---
+import Namespace from '@/components/references/Namespace.astro'
+
+You can register an **Event** handler, which is called when a specific Event occurs, by using `yabe.on.*`. If you want to fire a [Dispatcher](/documentation/dispatchers) in the Event handler, you need to pass it to `yabe.dispatch(DispatcherID)`.
+
+For example, if you want to launch `waybar` on yabe startup, add the following code to `config.lua`:
+
+```lua
+yabe.on.startup(function()
+  yabe.dispatch(yabe.dispatchers.exec("waybar"))
+end)
+```
+
+## List of Events
+
+<Namespace path="yabe.on" />
+
