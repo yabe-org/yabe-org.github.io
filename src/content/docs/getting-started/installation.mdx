@@ -1,6 +1,63 @@
 ---
 title: Installation
-description: How to install yabe to your xR devices
+description: How to install yabe on your xR devices
 ---
-import { Aside, Steps } from '@astrojs/starlight/components';
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
+## Supported devices
+
+In general, yabe can work on the following devices:
+- xR devices that **support OpenXR and run an Android-based OS**
+- **XREAL Beam Pro** (or smartphones that can run apps built with XREAL SDK) with any XREAL glasses
+
+The following devices have been tested:
+- XREAL AURA
+- Meta Quest 2, 3
+- XREAL Beam Pro + XREAL \{Air 2 Pro, 1S\}
+
+With XREAL Beam Pro and XREAL AURA, you can use the device itself as a mouse (trackpad). With other devices, you need to connect a mouse to the device. A keyboard is required on all devices.
+
+<Aside type="tip">We recommend connecting **a wireless mouse & keyboard to your device via Bluetooth**.</Aside>
+
+## How to setup
+
+Before installation, you need to enable Developer options on your device and prepare a PC with ADB installed.
+
+<Steps>
+
+1. Connect your device to a PC
+
+    Run `adb devices` to ensure that ADB recognizes your device.
+
+1. Disable the phantom process killer
+
+    ```
+    adb shell settings put global settings_enable_monitor_phantom_procs false
+    ```
+    Without this, Android may kill applications running in yabe!
+
+1. Download and install the app(s)
+    
+    <Tabs>
+        <TabItem label="Other devices">
+          Download `yabe-openxr.apk` from [here](https://github.com/yabe-org/yabe-openxr/releases) and install via ADB.
+          ```
+          adb install yabe-openxr.apk
+          ```
+          Then, launch "Yabe for OpenXR" app. On Meta Quest, you can find it under "Unknown Sources" in the app library.
+        </TabItem>
+        <TabItem label="XREAL Beam Pro">
+          Due to limitations by Android and XREAL SDK, you need to download two apps, `yabe-xreal.apk` from [here](https://github.com/yabe-org/yabe-xreal/releases) and `yabe-xreal-client.apk` from [here](https://github.com/yabe-org/yabe-xreal-client/releases) . Install both via ADB.
+          ```
+          adb install yabe-xreal.apk
+          adb install yabe-xreal-client.apk
+          ```
+          Then, connect XREAL glasses and launch `yabe-xreal`. We recommend setting it as a default MR app on Developer debugging page, which you can open by tapping the glasses icon in "My Glasses" app eight times.
+        </TabItem>
+    </Tabs>
+
+1. Wait for few minutes
+
+    At first launch, yabe extracts Linux environment. Nothing will be rendered during this process. Please wait until a ray (a thin line) is rendered.
+
+</Steps>
