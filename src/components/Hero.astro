@@ -1,7 +1,5 @@
 ---
-import {Picture } from 'astro:assets';
-import { Code } from '@astrojs/starlight/components';
-import FeatureCard from '@/components/FeatureCard.astro';
+import { Picture } from 'astro:assets';
 
 import linuxAppsImage from '@/assets/linux-apps.jpg';
 import appsImage from '@/assets/apps.jpg';
@@ -13,7 +11,7 @@ const fmts = ['avif', 'webp'];
 
 <section class="hero">
   <h1>Truly Portable Spatial Workspace</h1>
-  <p class="desc">No root/Shizuku required, place 2D/3D Linux apps running on your HMD into xR space</p>
+  <p class="desc">No root/Shizuku required, place 2D/3D Linux apps running on your xR device into xR space</p>
   <div class="links">
     <a href="/getting-started/installation" class="link_getting_started">
       Getting Started
@@ -27,24 +25,24 @@ const fmts = ['avif', 'webp'];
 <div class="feature_card_list">
   <div class="feature_card">
     <Picture layout='constrained' formats={fmts} src={linuxAppsImage} alt="" />
-    <strong class="feature_card_text">Just bring your HMD;<br/>run Linux apps natively</strong>
+    <strong class="feature_card_text">Just bring your xR device;<br/>run Linux apps natively</strong>
   </div>
   <div class="feature_card">
     <Picture layout='constrained' formats={fmts} src={appsImage} alt="" />
-    <strong class="feature_card_text">Orchestrating many 2D/3D apps,<br/>interacting beyond the dimention</strong>
+    <strong class="feature_card_text">Orchestrate many 2D/3D apps,<br/>interacting across dimensions</strong>
   </div>
   <div class="feature_card">
     <Picture layout='constrained' formats={fmts} src={configExampleImage} alt="" />
-    <strong class="feature_card_text">Lua powered configuration</strong>
+    <strong class="feature_card_text">Lua-powered configuration</strong>
   </div>
   <div class="feature_card">
     <Picture layout='constrained' formats={fmts} src={manyDevicesImage} alt="" />
-    <strong class="feature_card_text">Support various xR devices</strong>
+    <strong class="feature_card_text">Supports various xR devices</strong>
   </div>
 </div>
 
 <div class="last_card">
-  <strong class="last_card_message">Let's dive into Spatial Workspace</strong>
+  <strong class="last_card_message">Let's dive into your spatial workspace</strong>
   <div class="links">
     <a href="/getting-started/installation" class="link_getting_started">
       Getting Started
@@ -153,7 +151,7 @@ a {
   position: absolute;
   padding: 12px;
   left: 0;
-  bottom: 10;
+  bottom: 10px;
   width: 100%;
   font-size: clamp(var(--sl-text-2xl), calc(0.25rem + 2vw), var(--sl-text-4xl));
   line-height: var(--sl-line-height-headings);
@@ -168,7 +166,7 @@ a {
   text-align: center;
 }
 .last_card_message {
-  font-size: var(--sl-text-2xl);
+  font-size: clamp(var(--sl-text-3xl), calc(0.25rem + 4vw), var(--sl-text-5xl));
   margin-bottom: 8px;
 }
 </style>
