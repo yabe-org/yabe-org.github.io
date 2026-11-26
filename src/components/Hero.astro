@@ -1,0 +1,174 @@
+---
+import {Picture } from 'astro:assets';
+import { Code } from '@astrojs/starlight/components';
+import FeatureCard from '@/components/FeatureCard.astro';
+
+import linuxAppsImage from '@/assets/linux-apps.jpg';
+import appsImage from '@/assets/apps.jpg';
+import configExampleImage from '@/assets/config-example.jpg';
+import manyDevicesImage from '@/assets/many-devices.jpg';
+
+const fmts = ['avif', 'webp'];
+---
+
+<section class="hero">
+  <h1>Truly Portable Spatial Workspace</h1>
+  <p class="desc">No root/Shizuku required, place 2D/3D Linux apps running on your HMD into xR space</p>
+  <div class="links">
+    <a href="/getting-started/installation" class="link_getting_started">
+      Getting Started
+    </a>
+    <a href="/documentation/how-to-configure" class="link_docs">
+      Documentation
+    </a>
+  </div>
+</section>
+
+<div class="feature_card_list">
+  <div class="feature_card">
+    <Picture layout='constrained' formats={fmts} src={linuxAppsImage} alt="" />
+    <strong class="feature_card_text">Just bring your HMD;<br/>run Linux apps natively</strong>
+  </div>
+  <div class="feature_card">
+    <Picture layout='constrained' formats={fmts} src={appsImage} alt="" />
+    <strong class="feature_card_text">Orchestrating many 2D/3D apps,<br/>interacting beyond the dimention</strong>
+  </div>
+  <div class="feature_card">
+    <Picture layout='constrained' formats={fmts} src={configExampleImage} alt="" />
+    <strong class="feature_card_text">Lua powered configuration</strong>
+  </div>
+  <div class="feature_card">
+    <Picture layout='constrained' formats={fmts} src={manyDevicesImage} alt="" />
+    <strong class="feature_card_text">Support various xR devices</strong>
+  </div>
+</div>
+
+<div class="last_card">
+  <strong class="last_card_message">Let's dive into Spatial Workspace</strong>
+  <div class="links">
+    <a href="/getting-started/installation" class="link_getting_started">
+      Getting Started
+    </a>
+    <a href="/documentation/how-to-configure" class="link_docs">
+      Documentation
+    </a>
+  </div>
+</div>
+
+<style>
+:global(.content-panel:has(.sl-container:has(.hero))) {
+  padding: 0px;
+}
+:global(.sl-container:has(.hero)) {
+  max-width: none;
+}
+a {
+  color: var(--sl-color-text-accent);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-block: 32px;
+}
+.hero h1 {
+  font-size: clamp(var(--sl-text-3xl), calc(0.25rem + 5vw), 5.5rem);
+  line-height: var(--sl-line-height-headings);
+  font-weight: 600;
+}
+.desc {
+  margin-bottom: 16px;
+  font-size: clamp(var(--sl-text-lg), calc(0.25rem + 1.5vw), var(--sl-text-3xl));
+  color: var(--sl-color-gray-4);
+}
+.links {
+  display: flex;
+  gap: 32px;
+  font-size: var(--sl-text-xl);
+}
+.links a {
+  position: relative;
+  padding: 8px 16px;
+  border: 2px solid var(--sl-color-text-accent);
+  border-radius: 3px;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link_getting_started {
+  color: var(--sl-color-black);
+  background-color: var(--sl-color-text-accent);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .links a:active {
+    transform: scale(92%);
+  }
+  @media (hover: hover) {
+    .links a:hover {
+      transform: scale(108%);
+    }
+  }
+}
+@media (hover: hover) {
+  .links a::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #fefefe18;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: scaleX(0%);
+    transform-origin: right;
+  }
+  .links a:hover::after {
+    transform: scaleX(100%);
+    transform-origin: left;
+  }
+}
+
+.feature_card_list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr 1fr;
+  gap: 32px;
+}
+@media (width < 900px) {
+  .feature_card_list {
+    display: flex;
+    flex-direction: column;
+  }
+}
+.feature_card {
+  position: relative;
+}
+.feature_card img {
+  max-width: 100%;
+  height: auto;
+}
+.feature_card_text {
+  position: absolute;
+  padding: 12px;
+  left: 0;
+  bottom: 10;
+  width: 100%;
+  font-size: clamp(var(--sl-text-2xl), calc(0.25rem + 2vw), var(--sl-text-4xl));
+  line-height: var(--sl-line-height-headings);
+  background-color: #010101cc;
+}
+
+.last_card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.last_card_message {
+  font-size: var(--sl-text-2xl);
+  margin-bottom: 8px;
+}
+</style>

@@ -4,6 +4,10 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
+  prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
+  experimental: {
+    clientPrerender: true,
+  },
 	integrations: [
 		starlight({
 			title: 'yabe',
@@ -25,6 +29,10 @@ export default defineConfig({
           ],
 				},
 			],
+      components: {
+        Hero: './src/components/Hero.astro',
+      },
+      customCss: ['./src/style.css'],
 		}),
 	],
 });
