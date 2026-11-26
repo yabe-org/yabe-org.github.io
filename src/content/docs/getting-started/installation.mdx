@@ -49,7 +49,7 @@ Before installation, you need to enable Developer options on your device and pre
 
           If you want to access `/sdcard` directory from yabe environment, you can grant the storage permission. Change it from the permission setting page of the `Yabe for OpenXR` app, or execute following ADB commands:
           ```
-          adb shell pm grant org.yabe.openxr android.permission.READ_EXTERNAL_STORAGE && adb shell pm grant org.yabe.openxr android.permission.READ_EXTERNAL_STORAGE
+          adb shell pm grant org.yabe.openxr android.permission.READ_EXTERNAL_STORAGE && adb shell pm grant org.yabe.openxr android.permission.WRITE_EXTERNAL_STORAGE
           ```
         </TabItem>
         <TabItem label="XREAL Beam Pro">
@@ -62,7 +62,7 @@ Before installation, you need to enable Developer options on your device and pre
 
           If you want to access `/sdcard` directory from yabe environment, you can grant the storage permission. Change it from the permission setting page of the "Yabe XREAL Client" app, or execute following ADB commands:
           ```
-          adb shell pm grant org.yabe.xreal-client android.permission.READ_EXTERNAL_STORAGE && adb shell pm grant org.yabe.xreal-client android.permission.READ_EXTERNAL_STORAGE
+          adb shell pm grant org.yabe.xreal-client android.permission.READ_EXTERNAL_STORAGE && adb shell pm grant org.yabe.xreal-client android.permission.WRITE_EXTERNAL_STORAGE
           ```
         </TabItem>
     </Tabs>

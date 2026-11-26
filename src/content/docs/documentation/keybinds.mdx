@@ -8,7 +8,7 @@ If you want to trigger an action by pressing keys, use `yabe.keybind`. For examp
 
 ```lua
 yabe.keybind({ "Ctrl", "Alt", "B" }, yabe.dispatchers.exec("chromium"))
-````
+```
 
 The first argument (`{ "Ctrl", "Alt", "B" }`) is a table of keys. When all keys in it are pressed, the [Dispatcher](/documentation/dispatchers), specified by the second argument (as a DispatcherID), is fired.
 
