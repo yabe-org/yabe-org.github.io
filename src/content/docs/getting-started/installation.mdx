@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: How to install yabe on your xR devices
+description: How to install yabe on xR devices
 ---
 import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
@@ -14,6 +14,7 @@ The following devices have been tested:
 - XREAL AURA
 - Meta Quest 2, 3
 - XREAL Beam Pro + XREAL \{Air 2 Pro, 1S\}
+- HTC VIVE Focus Vision
 
 With XREAL Beam Pro and XREAL AURA, you can use the device itself as a mouse (trackpad). With other devices, you need to connect a mouse to the device. A keyboard is required on all devices.
 
@@ -36,27 +37,37 @@ Before installation, you need to enable Developer options on your device and pre
     ```
     Without this, Android may kill applications running in yabe!
 
-1. Download and install the app(s)
+1. Download, install, and launch the app(s)
     
     <Tabs>
         <TabItem label="Other devices">
-          Download `yabe-openxr.apk` from [here](https://github.com/yabe-org/yabe-openxr/releases) and install via ADB.
+          Download `yabe-openxr.apk` from [Release page](https://github.com/yabe-org/yabe-org/releases) and install via ADB.
           ```
           adb install yabe-openxr.apk
           ```
-          Then, launch "Yabe for OpenXR" app. On Meta Quest, you can find it under "Unknown Sources" in the app library.
+          Then, launch the "Yabe for OpenXR" app. On Meta Quest, you can find it under "Unknown Sources" in the app library.
+
+          If you want to access `/sdcard` directory from yabe environment, you can grant the storage permission. Change it from the permission setting page of the `Yabe for OpenXR` app, or execute following ADB commands:
+          ```
+          adb shell pm grant org.yabe.openxr android.permission.READ_EXTERNAL_STORAGE && adb shell pm grant org.yabe.openxr android.permission.READ_EXTERNAL_STORAGE
+          ```
         </TabItem>
         <TabItem label="XREAL Beam Pro">
-          Due to limitations by Android and XREAL SDK, you need to download two apps, `yabe-xreal.apk` from [here](https://github.com/yabe-org/yabe-xreal/releases) and `yabe-xreal-client.apk` from [here](https://github.com/yabe-org/yabe-xreal-client/releases) . Install both via ADB.
+          Due to limitations of Android and XREAL SDK, you need to download two apps, `yabe-xreal.apk` and `yabe-xreal-client.apk` from [Release page](https://github.com/yabe-org/yabe-org/releases). Install both via ADB.
           ```
           adb install yabe-xreal.apk
           adb install yabe-xreal-client.apk
           ```
-          Then, connect XREAL glasses and launch `yabe-xreal`. We recommend setting it as a default MR app on Developer debugging page, which you can open by tapping the glasses icon in "My Glasses" app eight times.
+          Then, connect XREAL glasses and launch `yabe-xreal`. We recommend setting it as the default MR app on Developer debugging page, which you can open by tapping the glasses icon in the "My Glasses" app eight times. `yabe-xreal-client` is started automatically and in background.
+
+          If you want to access `/sdcard` directory from yabe environment, you can grant the storage permission. Change it from the permission setting page of the "Yabe XREAL Client" app, or execute following ADB commands:
+          ```
+          adb shell pm grant org.yabe.xreal-client android.permission.READ_EXTERNAL_STORAGE && adb shell pm grant org.yabe.xreal-client android.permission.READ_EXTERNAL_STORAGE
+          ```
         </TabItem>
     </Tabs>
 
-1. Wait for few minutes
+1. Wait for a few minutes
 
     At first launch, yabe extracts Linux environment. Nothing will be rendered during this process. Please wait until a ray (a thin line) is rendered.
 
