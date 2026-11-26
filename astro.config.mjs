@@ -28,6 +28,13 @@ export default defineConfig({
             'documentation/events',
           ],
 				},
+        {
+          label: 'Miscellaneous',
+          items: [
+            'misc/discussion',
+            'misc/contribution',
+          ],
+        },
 			],
       components: {
         Hero: './src/components/Hero.astro',
