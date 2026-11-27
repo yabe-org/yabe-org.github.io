@@ -1,0 +1,58 @@
+---
+title: Walkthrough
+description: Learn what is yabe and how to use it
+---
+
+## What is yabe?
+
+yabe provides **truly portable spatial workspace**. It is distributed as client apps (e.g., [yabe-openxr](https://github.com/yabe-org/yabe-xreal)), which consist of [Wayland compositor library (yabe-compositor)](https://github.com/yabe-org/yabe-compositor) and [Andlify](https://github.com/watasuke102/andlify), a translation layer that absorbs differences between Android and Linux.
+
+### Run Linux apps on your xR devices
+
+There are many apps that allow us to work with windows in xR space. However, most of them send contents of them to xR devices via network. It may results delayed content update, lower resolution. Additionally, it requires PC, prevents us from working only with xR devices.
+
+### Orchestrate multiple 2D/3D apps simultaneously
+
+yabe can run **not only ordinal 2D Wayland clients, but also 3D applications** built with [Zwin protocols](https://github.com/zwin-project/zwin). Currently, many xR devices limit their ability; some VR HMDs can run only one 3D app at once. yabe can work with many 2D and 3D apps simultaneously and you can move and place apps within xR space.
+
+Additionally, **yabe supports between-client interaction such as copy-and-paste**, which is standard in 2D desktop environment but many immersive systems cannot perform.
+
+### Lua powered configuration
+
+**The configuration file of yabe is written in Lua**. You can define [Keybinds](/documentation/keybinds) and [Event handlers](/documentation/events) using many scripting feature such as for loop. Changes to the config file are applied immediately once you save the file.
+
+yabe also provides the meta definition file; Lua language server assists your configuration by **showing auto completion, hovering documentation, and warning if invalid values are set. For more details, see [How to configure](/documentation/how-to-configure).
+
+## How to use
+
+After following [installation guide](/getting-started/installation), you are seeing a **ray** (a thin line) and the mouse cursor placed at the tip of the ray. The mouse cursor is placed to the point of the surface where the ray is crossing. Move your mouse or drag XREAL AURA pack / XREAL Beam Pro screen to move the ray.
+
+### touchpad gestures
+
+For XREAL AURA pack and XREAL Beam Pro screen, these gestures are defined:
+- tap shortly : left click
+- long-tap and leave your finger: right click
+- slide : move the ray
+- long tap, slide, and leave : drag by left click
+    - dragging by right click is not yet supported (TODO)
+- scroll by two fingers : scroll
+    - horizontal scroll is not yet supported (TODO)
+
+### keybinds 
+
+By default, following keybinds are defined:
+
+- Ctrl + Alt + Enter : launch **WezTerm** (terminal)
+- Ctrl + Alt + E : launch **Thunar** (file explorer)
+- Ctrl + Alt + D : launch **Wofi** (app launcher)
+- Ctrl + Alt + C : set your current head direction as "C"enter
+- Ctrl + Alt + R : set "R"ay direction to horizontal and same direction of your head direction
+
+Press Ctrl + Alt + D to check what apps are installed! You can type keywords to filter apps. Select the item by arrow keys and press Enter to launch the selected app (Esc to abort).
+
+### install more apps
+
+yabe environment is based on [Arch Linux ARM](https://archlinuxarm.org). Therefore, to manage packages, use `yay` (or `pacman`).
+
+If you want to search available packages by KEYWORD, run `yay KEYWORD` in the terminal. Then, choose packages you want to install by typing corresponding numbers.
+

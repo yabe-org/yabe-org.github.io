@@ -17,6 +17,7 @@ export default defineConfig({
 					label: 'Getting Started',
 					items: [
             'getting-started/installation',
+            'getting-started/walkthrough',
           ],
 				},
 				{
